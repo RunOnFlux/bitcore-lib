@@ -26,6 +26,15 @@ var address = derived.privateKey.toAddress();
 var hdPublicKey = hdPrivateKey.hdPublicKey;
 ```
 
+### Keys derived with 0.16.x or earlier
+Up to 0.16.x, hardened derivation hashed the parent private key without its leading zero bytes, which BIP32 does not allow. For about 1 in 256 parent keys this gave a different hardened child than other BIP32 wallets. `derive` now follows BIP32. If you derived keys with an older version, `deriveNonCompliant` takes the same arguments as `derive` and returns the old result, so you can find and move funds sent to those addresses:
+
+```javascript
+var oldChild = hdPrivateKey.deriveNonCompliant("m/44'/19167'/0'/0/0");
+```
+
+Don't use `deriveNonCompliant` for new keys.
+
 ## HDPublicKey
 An instance of a PublicKey that can be derived to build extended public keys. Note that hardened paths are not available when deriving an HDPublicKey.
 
